@@ -118,7 +118,7 @@ Load …/file/publicEdit?file=templates/themes/base/tpl/layout.tpl, drop the pay
 ![Image 10](evidence/image10.png)
 
 
-To see the output: layout.tpl is the global wrapper, so load any front-end page — the homepage http://localhost/ph7/ or http://localhost/ph7/login — then View Source (Ctrl+U) and search for A7-4-RCE-PROOF-49. If it’s there, PHP executed = RCE confirmed.
+To see the output: layout.tpl is the global wrapper, so load any front-end page, the homepage http://localhost/ph7/ or http://localhost/ph7/login, then View Source (Ctrl+U) and search for A7-4-RCE-PROOF-49. If it’s there, PHP executed = RCE confirmed.
 
 ![Image 11](evidence/image11.png)
 
