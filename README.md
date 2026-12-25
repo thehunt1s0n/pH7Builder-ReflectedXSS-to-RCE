@@ -3,6 +3,8 @@
 ## Summary
 
 
+Affected version: pH7Builder v19.3.3
+
 ## Disclosure & Acknowledgment
 
 An email reporting this vulnerability was sent to the ph7Builder developers on November 10, 2026, following the project's [Security Policy](https://github.com/pH7Software/pH7-Social-Dating-CMS/security).
