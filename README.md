@@ -2,6 +2,7 @@
 
 ## Summary
 
+pH7Builder (pH7 Social Dating CMS) through 18.6.0 is affected by a reflected Cross-site Scripting (XSS) vulnerability. The x request parameter is reflected without output encoding into the href attribute of the <link rel="canonical"> element, which is rendered from the {current_url} predefined template variable (Http::currentUrl()) in templates/themes/base/tpl/layout.tpl and the premium theme variant. This lets an unauthenticated remote attacker execute arbitrary JavaScript in the browser of any user who opens a crafted URL such as /login?x="><script src=...>. When the victim is an authenticated administrator, the injected script defeats the CSRF defense by reading the per-form security_token from the admin panel and submitting authenticated requests as the victim: creating a rogue administrator account via /admin123/admin/add, and writing attacker-controlled template markup through the admin file editor /admin123/file/publicEdit?file=templates/themes/base/tpl/layout.tpl. Because the PH7Tpl engine evaluates template expressions, injected {{ system(...) }} markup runs as server-side PHP, producing Server-Side Template Injection and Remote Code Execution. Chained, the unauthenticated reflected XSS escalates to full remote code execution on the host.
 
 Affected version: pH7Builder v19.3.3
 
